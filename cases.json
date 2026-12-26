@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Worker gone",
+    "expected": "Worker gone",
+    "input": {
+      "source": "live",
+      "scan_complete": true,
+      "readable": true,
+      "alive": false,
+      "sealed": false,
+      "age": 8
+    }
+  },
+  {
+    "title": "Sealed result",
+    "expected": "Sealed result",
+    "input": {
+      "source": "live",
+      "scan_complete": true,
+      "readable": true,
+      "alive": false,
+      "sealed": true,
+      "age": 8
+    }
+  },
+  {
+    "title": "Rehearsal",
+    "expected": "Rehearsal",
+    "input": {
+      "source": "fixture",
+      "scan_complete": true,
+      "readable": true,
+      "alive": true,
+      "sealed": true,
+      "age": 2
+    }
+  },
+  {
+    "title": "Timeout",
+    "expected": "Unknown",
+    "input": {
+      "source": "live",
+      "scan_complete": false,
+      "readable": true,
+      "alive": true,
+      "sealed": false,
+      "age": 3
+    }
+  },
+  {
+    "title": "Unreadable",
+    "expected": "Unknown",
+    "input": {
+      "source": "live",
+      "scan_complete": true,
+      "readable": false,
+      "alive": false,
+      "sealed": false,
+      "age": 9
+    }
+  },
+  {
+    "title": "Running",
+    "expected": "Working",
+    "input": {
+      "source": "live",
+      "scan_complete": true,
+      "readable": true,
+      "alive": true,
+      "sealed": false,
+      "age": 6
+    }
+  },
+  {
+    "title": "Old heartbeat",
+    "expected": "Refresh required",
+    "input": {
+      "source": "live",
+      "scan_complete": true,
+      "readable": true,
+      "alive": true,
+      "sealed": false,
+      "age": 75
+    }
+  }
+]
