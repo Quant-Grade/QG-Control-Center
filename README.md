@@ -10,11 +10,9 @@ Control Center is a terminal console for inspecting tasks, records, agents and p
 
 A process may be gone while its completed work remains valid. A folder can also remain after a failed process. The console keeps those questions separate.
 
-![Observe → Classify → Reconcile → Display. Worker absent. Result sealed. Keep completed work.](docs/decision.svg)
+![A stopped worker with a sealed result keeps its result. A timeout leaves the status unknown.](docs/decision.svg)
 
-**Terminal implementation · fictional observations.** The design notes describe the wider project. The public exercise isolates one behavior with sample data. Operational inputs and the wider implementation stay private.
-
-RaveBear Control Center is a terminal console for checking work across agents, tasks, saved records and running processes. Its seven panes display different slices of the same refresh. An operator can inspect the evidence behind a result before deciding whether a task warrants intervention.
+The original console shows seven views of a refresh. This offline exercise supplies fictional observations to the status logic. If the scan times out, even a convincing old status has to wait for a fresh observation.
 
 ## Read the status from the inside out
 
@@ -39,9 +37,9 @@ Each pane has a time budget. A slow scan may end before all sources are visible.
 
 An interrupted worker can leave a directory that looks exactly like an open assignment. The console checks whether the owning process is still alive before calling that assignment open. A sealed result remains sealed after the process exits. If the directory cannot be read, the console reports an unknown state. These cases call for different responses from the person on shift.
 
-## Try the public edition
+## Distinguish a missing worker from a missing scan
 
-Save [demo.html](demo.html) with **Download raw file** and open it locally. The browser compares 7 synthetic scenarios evaluated by the [Python model](demo.py). Use **Inspect the sample input** to see the values behind each decision.
+Save [demo.html](demo.html) with **Download raw file** and open it locally. Choose **Inspect the sample input** to compare the saved cases with the [Python exercise](demo.py).
 
 ![Worker gone — Worker gone](art/first.svg)
 
@@ -61,7 +59,7 @@ Switch between a closed worker and a sealed result. The result can outlive the p
 
 The console reads fictional observations only. It never scans processes, host settings or a filesystem.
 
-**Look closer.** Compare a sealed result with a dead worker and a timed-out scan. The last case needs another observation before the operator can draw a conclusion.
+Compare a sealed result with a dead worker and a timed-out scan. The last case needs another observation before the operator can draw a conclusion.
 
 ### Run locally
 
